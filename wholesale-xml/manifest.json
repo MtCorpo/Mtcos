@@ -1,0 +1,27 @@
+{
+  "appId": "app-wholesale-xml",
+  "name": "Baltic Textile Wholesale Feed",
+  "slug": "wholesale-xml",
+  "entityId": "dillocrocodillo",
+  "source": "partner-api",
+  "appVersion": "1.1.2",
+  "regulaminVersion": "2026.12.1",
+  "endpointUrl": "https://feeds.baltictextile.example/xml/stock.xml",
+  "webnodeUrl": "",
+  "linkedModules": [
+    "catalog",
+    "syndication"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "fe2777e18d4fb3684763ba656f726926d75a4991f806d682167a02d1e8ed30f9",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:58.634Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:58.634Z"
+}

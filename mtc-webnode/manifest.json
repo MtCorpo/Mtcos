@@ -1,0 +1,29 @@
+{
+  "appId": "app-mtc-webnode",
+  "name": "MTC Grupa Portal (Webnode)",
+  "slug": "mtc-webnode",
+  "entityId": "all",
+  "source": "webnode",
+  "appVersion": "3.0.0",
+  "regulaminVersion": "2026.12.1",
+  "endpointUrl": "https://www.mtc-grupa.webnode.page/feed/catalog.json",
+  "webnodeUrl": "https://www.mtc-grupa.webnode.page",
+  "linkedModules": [
+    "overview",
+    "catalog",
+    "social",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "99f87d58ad2580b4786151ca01620310f1f00259e39bf5c83aa2f2ef9a9d37ec",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:58.634Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:58.634Z"
+}

@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-19T16:26:56.325Z",
+  "managedBy": "MTC_HOSTING_AGENT",
+  "githubOwner": "mtcJODGN",
+  "totalApps": 18,
+  "appsFullyConfigured": 18,
+  "apps": [
+    {
+      "slug": "cannabis-compliance",
+      "repoName": "cannabis-compliance",
+      "cloudflarePreviewUrl": "https://cannabis-compliance.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/cannabis-compliance/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "dillo-ecosystem",
+      "repoName": "Dillocrocodillo",
+      "cloudflarePreviewUrl": "https://dillocrocodillo.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/Dillocrocodillo/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "dillo-reptile-vault",
+      "repoName": "dillo-reptile-vault",
+      "cloudflarePreviewUrl": "https://dillo-reptile-vault.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/dillo-reptile-vault/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "dillo-shop",
+      "repoName": "dillo-shop",
+      "cloudflarePreviewUrl": "https://dillo-shop.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/dillo-shop/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "dillo-studio",
+      "repoName": "dillo-studio",
+      "cloudflarePreviewUrl": "https://dillo-studio.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/dillo-studio/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "ghost-can",
+      "repoName": "ghost-can",
+      "cloudflarePreviewUrl": "https://ghost-can.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/ghost-can/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "ghost-drive-elite",
+      "repoName": "ghost-drive-elite",
+      "cloudflarePreviewUrl": "https://ghost-drive-elite.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/ghost-drive-elite/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "ghost-drive-studio",
+      "repoName": "ghost-drive-studio",
+      "cloudflarePreviewUrl": "https://ghost-drive-studio.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/ghost-drive-studio/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "kropelka-sport",
+      "repoName": "kropelka-sport",
+      "cloudflarePreviewUrl": "https://kropelka-sport.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/kropelka-sport/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "kropelka-sub",
+      "repoName": "kropelka-sub",
+      "cloudflarePreviewUrl": "https://kropelka-sub.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/kropelka-sub/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "mk-ai-sport",
+      "repoName": "mk-ai-sport",
+      "cloudflarePreviewUrl": "https://mk-ai-sport.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/mk-ai-sport/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "mk-express",
+      "repoName": "mk-express",
+      "cloudflarePreviewUrl": "https://mk-express.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/mk-express/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "mmed-vault",
+      "repoName": "mmed-vault",
+      "cloudflarePreviewUrl": "https://mmed-vault.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/mmed-vault/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "mtc-webnode",
+      "repoName": "mtc-webnode",
+      "cloudflarePreviewUrl": "https://mtc-webnode.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/mtc-webnode/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "mtcwork-ai-studio",
+      "repoName": "mtcwork-ai-studio",
+      "cloudflarePreviewUrl": "https://mtcwork-ai-studio.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/mtcwork-ai-studio/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "rec-eco-hub",
+      "repoName": "rec-eco-hub",
+      "cloudflarePreviewUrl": "https://rec-eco-hub.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/rec-eco-hub/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "rec-fleet",
+      "repoName": "rec-fleet",
+      "cloudflarePreviewUrl": "https://rec-fleet.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/rec-fleet/",
+      "readinessCount": 6,
+      "maxCount": 6
+    },
+    {
+      "slug": "wholesale-xml",
+      "repoName": "wholesale-xml",
+      "cloudflarePreviewUrl": "https://wholesale-xml.pages.dev/",
+      "pagesUrl": "https://mtcjodgn.github.io/wholesale-xml/",
+      "readinessCount": 6,
+      "maxCount": 6
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "appSlug": "mmed-vault",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/mmed-vault",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/mmed-vault",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/mmed-vault/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/mmed-vault/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

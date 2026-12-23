@@ -1,0 +1,21 @@
+{
+  "appSlug": "wholesale-xml",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/wholesale-xml",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/wholesale-xml",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/wholesale-xml/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/wholesale-xml/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

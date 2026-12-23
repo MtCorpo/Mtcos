@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-18T16:36:40.941Z",
+  "controlledBy": "MTC_LAW_SUPERVISOR_AGENT",
+  "totalApps": 11,
+  "apps": [
+    {
+      "appId": "app-ghost-drive-elite",
+      "name": "Ghost Drive Elite",
+      "slug": "ghost-drive-elite",
+      "entityId": "ghost-drive",
+      "folderPath": "apps/ghost-drive-elite",
+      "regulaminFile": "apps/ghost-drive-elite/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "2907adc3ce6e4754797871789242c7e115f7fe6ed47cabd3864cfcc15e8dba0f",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-dillo-ecosystem",
+      "name": "DilloCrocodillo Ecosystem",
+      "slug": "dillo-ecosystem",
+      "entityId": "dillocrocodillo",
+      "folderPath": "apps/dillo-ecosystem",
+      "regulaminFile": "apps/dillo-ecosystem/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "1b99788a37ce7c9b0fdf7bef9c7a53f8b2f36c364cc7a06313cbfb21b39247a1",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-rec-eco-hub",
+      "name": "Rec Global Eco Hub",
+      "slug": "rec-eco-hub",
+      "entityId": "rec-global-eco",
+      "folderPath": "apps/rec-eco-hub",
+      "regulaminFile": "apps/rec-eco-hub/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "ed29c1b341da43c705d756491d5098e51c9a68187f0feaa4ec679d3c6a31ae04",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-mk-express",
+      "name": "MK Express",
+      "slug": "mk-express",
+      "entityId": "mikro-kropelka",
+      "folderPath": "apps/mk-express",
+      "regulaminFile": "apps/mk-express/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "5606a78a0502ef48f0a6e5dd11ef04fd2c0c77812335967bd96cb8cecb8e7149",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-mk-ai-sport",
+      "name": "MK AI SPORT",
+      "slug": "mk-ai-sport",
+      "entityId": "mikro-kropelka",
+      "folderPath": "apps/mk-ai-sport",
+      "regulaminFile": "apps/mk-ai-sport/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "581533bc8103b19c0e434b10bc7e959a63a39312a46009e9b47f26e7ca0c6f5a",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-kropelka-sport",
+      "name": "MTC KROPELKA – Global Sport",
+      "slug": "kropelka-sport",
+      "entityId": "mikro-kropelka",
+      "folderPath": "apps/kropelka-sport",
+      "regulaminFile": "apps/kropelka-sport/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "98149579862e881d41ab6e09d427c91009e8e1d80a03317aff0325c1f6a81fdc",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-cannabis-compliance",
+      "name": "Global Cannabis Compliance Hub",
+      "slug": "cannabis-compliance",
+      "entityId": "micro-med",
+      "folderPath": "apps/cannabis-compliance",
+      "regulaminFile": "apps/cannabis-compliance/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "72c024f975dff74d731648868b03e8ec9254a9cd6cc7c6c533c97360363ce669",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-mtcwork-ai-studio",
+      "name": "mtcwork.ai.studio",
+      "slug": "mtcwork-ai-studio",
+      "entityId": "all",
+      "folderPath": "apps/mtcwork-ai-studio",
+      "regulaminFile": "apps/mtcwork-ai-studio/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "700a7cc434262709614a550f5473cf3c8f3076b879264272445af9ca2276b55f",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-mtc-webnode",
+      "name": "MTC Grupa Portal (Webnode)",
+      "slug": "mtc-webnode",
+      "entityId": "all",
+      "folderPath": "apps/mtc-webnode",
+      "regulaminFile": "apps/mtc-webnode/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "a4a03a9bf218d4c53c43e9abc12ef4e2fbfbe27daa729977b86fccbc89d8ead7",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-dillo-studio",
+      "name": "Dillo Pattern Studio",
+      "slug": "dillo-studio",
+      "entityId": "dillocrocodillo",
+      "folderPath": "apps/dillo-studio",
+      "regulaminFile": "apps/dillo-studio/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "ff43750a3a084fc0315d115167954f472a7e24f4187cc52126aadc2f2e907e98",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    },
+    {
+      "appId": "app-wholesale-xml",
+      "name": "Baltic Textile Wholesale Feed",
+      "slug": "wholesale-xml",
+      "entityId": "dillocrocodillo",
+      "folderPath": "apps/wholesale-xml",
+      "regulaminFile": "apps/wholesale-xml/REGULAMIN.md",
+      "regulaminVersion": "2026.12.3",
+      "complianceScore": 100,
+      "checksumSha256": "ae2898090df957dbef831d1222fb50cd4ffd4a4feef479f59ea03c03874216ca",
+      "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+    }
+  ]
+}

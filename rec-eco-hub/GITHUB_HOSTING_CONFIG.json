@@ -1,0 +1,21 @@
+{
+  "appSlug": "rec-eco-hub",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/rec-eco-hub",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/rec-eco-hub",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/rec-eco-hub/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/rec-eco-hub/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

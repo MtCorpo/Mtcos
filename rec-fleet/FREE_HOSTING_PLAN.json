@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T16:26:56.321Z",
+  "managedBy": "MTC_HOSTING_AGENT",
+  "slug": "rec-fleet",
+  "repoName": "rec-fleet",
+  "githubRepoUrl": "https://github.com/mtcJODGN/rec-fleet",
+  "freeStack": {
+    "primaryFrontend": "cloudflare-pages",
+    "fallbackFrontend": "github-pages",
+    "firebaseAuthDomain": "rec-fleet.pages.dev",
+    "backendApiFree": "render (render.yaml -> plan: free, Docker)"
+  },
+  "generatedProviders": [
+    "github-pages",
+    "cloudflare-pages",
+    "firebase-hosting",
+    "netlify",
+    "vercel",
+    "render"
+  ],
+  "generatedFiles": [
+    "_redirects",
+    "wrangler.toml",
+    "netlify.toml",
+    "vercel.json",
+    "firebase.hosting.json",
+    "render.yaml"
+  ]
+}

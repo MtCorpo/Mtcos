@@ -1,0 +1,24 @@
+{
+  "agentId": "mtc_law_supervisor_ai",
+  "active": true,
+  "autoUpdateFoldersInRepo": true,
+  "autoDeployRegulamin": true,
+  "autoScanIntervalMinutes": 60,
+  "activatedAt": "2026-12-16T21:15:07.003Z",
+  "activatedBy": "MTC OS Auto-Deploy",
+  "lastScanAt": "2026-12-18T16:36:40.941Z",
+  "lastRepoSyncAt": "2026-12-18T16:36:41.020Z",
+  "totalFoldersSynced": 11,
+  "totalRegulaminyDeployed": 11,
+  "constitutionalFrameworks": [
+    "Konstytucja RP",
+    "Karta Praw Podstawowych UE & TFUE",
+    "RODO / GDPR",
+    "Digital Services Act (DSA)",
+    "EU AI Act (2024/1689)",
+    "MiCA (2023/1114)",
+    "EU MDR (2017/745)",
+    "CITES & Ustawa o promocji zatrudnienia (KRAZ)"
+  ],
+  "lastSyncSummary": "Auto-naprawa: 1 aplikacji zaktualizowanych (VERIFY-FIX)."
+}

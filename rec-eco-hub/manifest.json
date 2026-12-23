@@ -1,0 +1,30 @@
+{
+  "appId": "app-rec-eco-hub",
+  "name": "Rec Global Eco Hub",
+  "slug": "rec-eco-hub",
+  "entityId": "rec-global-eco",
+  "source": "ai-studio",
+  "appVersion": "2.2.0",
+  "regulaminVersion": "2026.12.1",
+  "endpointUrl": "https://mtc-hub.internal/apps/rec-global-eco-hub/api/v2",
+  "webnodeUrl": "https://rec-global-eco.webnode.page",
+  "linkedModules": [
+    "fleet",
+    "orders",
+    "catalog",
+    "finance",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "f2522d74f7a516306f0e761c609cd8f50cc89dbd1f8074cd9bb6a4272f47ab63",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:58.634Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:58.634Z"
+}
