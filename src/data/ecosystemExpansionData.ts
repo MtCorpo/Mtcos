@@ -11,7 +11,7 @@ import type {
 } from '../types/mtc';
 
 export const CROC_SANCTUARY_IMAGE =
-  '/src/assets/images/dillo_croc_sanctuary_1796565896271.jpg';
+  '/src./assets/images/dillo_croc_sanctuary_1796565896271.jpg';
 
 export const INITIAL_GRANTS: GrantOpportunity[] = [
   {
