@@ -1,0 +1,29 @@
+{
+  "appId": "app-cannabis-compliance",
+  "name": "Global Cannabis Compliance Hub",
+  "slug": "cannabis-compliance",
+  "entityId": "micro-med",
+  "source": "entity-native",
+  "appVersion": "2.1.4",
+  "regulaminVersion": "2026.12.3",
+  "endpointUrl": "https://compliance.micromed.internal/v2/cannabis-mdr",
+  "webnodeUrl": "https://micromed-compliance.webnode.page",
+  "linkedModules": [
+    "syndication",
+    "rbac",
+    "entity-hub",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "72c024f975dff74d731648868b03e8ec9254a9cd6cc7c6c533c97360363ce669",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+}

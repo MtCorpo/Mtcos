@@ -1,0 +1,28 @@
+{
+  "appId": "app-dillo-studio",
+  "name": "Dillo Pattern Studio",
+  "slug": "dillo-studio",
+  "entityId": "dillocrocodillo",
+  "source": "ai-studio",
+  "appVersion": "1.9.0",
+  "regulaminVersion": "2026.12.3",
+  "endpointUrl": "https://mtc-hub.internal/apps/dillo-pattern-studio/api",
+  "webnodeUrl": "",
+  "linkedModules": [
+    "patterns",
+    "catalog",
+    "syndication"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "ff43750a3a084fc0315d115167954f472a7e24f4187cc52126aadc2f2e907e98",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+}

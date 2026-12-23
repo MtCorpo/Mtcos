@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dillo-reptile-vault-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://mtcjodgn.github.io,https://dillo-reptile-vault.pages.dev

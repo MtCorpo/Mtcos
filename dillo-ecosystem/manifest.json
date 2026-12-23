@@ -1,0 +1,31 @@
+{
+  "appId": "app-dillo-ecosystem",
+  "name": "DilloCrocodillo Ecosystem",
+  "slug": "dillo-ecosystem",
+  "entityId": "dillocrocodillo",
+  "source": "ai-studio",
+  "appVersion": "3.1.0",
+  "regulaminVersion": "2026.12.fix-1636",
+  "endpointUrl": "https://mtc-hub.internal/apps/dillo-ecosystem/api/v2",
+  "webnodeUrl": "https://dillocrocodillo.webnode.page",
+  "linkedModules": [
+    "patterns",
+    "reptiles",
+    "catalog",
+    "syndication",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "77baa75821ef08f58b49c797c99d9cf98aac62354fa73f1949daa8b7e45c3f41",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:41.020Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:41.020Z",
+  "lastAutoRemediationAt": "2026-12-18T16:36:41.020Z"
+}

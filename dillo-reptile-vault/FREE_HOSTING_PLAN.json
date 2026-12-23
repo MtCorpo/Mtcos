@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T16:26:56.314Z",
+  "managedBy": "MTC_HOSTING_AGENT",
+  "slug": "dillo-reptile-vault",
+  "repoName": "dillo-reptile-vault",
+  "githubRepoUrl": "https://github.com/mtcJODGN/dillo-reptile-vault",
+  "freeStack": {
+    "primaryFrontend": "cloudflare-pages",
+    "fallbackFrontend": "github-pages",
+    "firebaseAuthDomain": "dillo-reptile-vault.pages.dev",
+    "backendApiFree": "render (render.yaml -> plan: free, Docker)"
+  },
+  "generatedProviders": [
+    "github-pages",
+    "cloudflare-pages",
+    "firebase-hosting",
+    "netlify",
+    "vercel",
+    "render"
+  ],
+  "generatedFiles": [
+    "_redirects",
+    "wrangler.toml",
+    "netlify.toml",
+    "vercel.json",
+    "firebase.hosting.json",
+    "render.yaml"
+  ]
+}

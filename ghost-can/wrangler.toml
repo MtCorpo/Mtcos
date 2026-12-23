@@ -1,0 +1,6 @@
+name = "ghost-can"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# Ustaw zmienną VITE_API_BASE_URL w panelu Cloudflare Pages -> Settings -> Environment variables
+# (np. URL darmowego backendu Render z render.yaml). Nie wpisuj tutaj żadnych kluczy API!
