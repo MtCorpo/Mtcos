@@ -1,0 +1,244 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == adminUid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow list: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+      allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com' &&
+        request.resource.data.keys().hasOnly(['uid', 'grantedBy', 'createdAt']) &&
+        request.resource.data.uid == adminUid &&
+        request.resource.data.createdAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com' &&
+        request.resource.data.uid == resource.data.uid && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+    }
+
+    match /users/{userId} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+      allow list: if request.auth != null && request.auth.token.email_verified == true && (resource.data.uid == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+        request.resource.data.keys().hasOnly(['uid', 'displayName', 'role', 'department', 'entityScopes', 'createdAt', 'updatedAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.role == 'member' &&
+        request.resource.data.entityScopes is list && request.resource.data.entityScopes.size() <= 5 &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time &&
+        (request.auth.token.email == 'rec.global2@gmail.com' || (request.auth.uid == userId && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'department', 'updatedAt'])));
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+
+      match /private/{docId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['ownerId', 'email', 'updatedAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.updatedAt == request.time &&
+          (request.auth.token.email == 'rec.global2@gmail.com' || (request.auth.uid == userId && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'updatedAt'])));
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+      }
+
+      match /mtcWorkAccounts/{accountId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['id', 'ownerId', 'userName', 'role', 'city', 'availablePln', 'pendingPln', 'donatedPln', 'createdAt', 'updatedAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.availablePln is number && request.resource.data.availablePln >= 0 &&
+          request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time &&
+          request.resource.data.availablePln is number && request.resource.data.availablePln >= 0;
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+      }
+
+      match /mtcWorkDonations/{donationId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['id', 'ownerId', 'method', 'tierPln', 'grossPaidPln', 'operatorFeePln', 'creatorNetPln', 'donorLabel', 'referenceCode', 'smsCommand', 'mode', 'createdAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.method in ['blik', 'sms_premium'] &&
+          request.resource.data.tierPln in [5, 10, 20] &&
+          request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /mtcWorkJobPostings/{postingId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['id', 'ownerId', 'sourceChannel', 'category', 'title', 'trade', 'description', 'city', 'country', 'lat', 'lon', 'rateLabel', 'currency', 'sourceUrl', 'contentHash', 'status', 'autoPublishFb', 'isDemoSample', 'createdAt', 'updatedAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time;
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+      }
+
+      match /mtcWorkSocialChannels/{channelId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['id', 'ownerId', 'platform', 'origin', 'name', 'handleOrSlug', 'url', 'countryScope', 'targetAppTab', 'bidirectionalSync', 'autoPublishDaily', 'dailyTimeSlot', 'dailyQuota', 'status', 'lastPublishedAt', 'notes', 'createdAt', 'updatedAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time;
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+      }
+
+      match /mtcWorkSocialQueue/{queueId} {
+        allow read: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly(['id', 'ownerId', 'direction', 'sourcePostingId', 'targetChannelId', 'targetPlatform', 'targetTab', 'headline', 'captionText', 'targetUrl', 'scheduledDateKey', 'scheduledTime', 'status', 'deliveryNote', 'createdAt', 'updatedAt']) &&
+          request.resource.data.ownerId == userId &&
+          request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time;
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == userId || request.auth.token.email == 'rec.global2@gmail.com');
+      }
+    }
+
+    match /tenants/{entityId} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (
+        request.auth.token.email == 'rec.global2@gmail.com' || resource.data.ownerId == request.auth.uid ||
+        get(/databases/$(database)/documents/tenants/$(entityId)/members/$(request.auth.uid)).data.active == true
+      );
+      allow list: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com' &&
+        entityId in ['dillocrocodillo', 'rec-global-eco', 'mikro-kropelka', 'micro-med', 'ghost-drive'] &&
+        request.resource.data.keys().hasOnly(['entityId', 'ownerId', 'name', 'shortCode', 'taxId', 'warehouseCode', 'regulated', 'apiNamespace', 'createdAt', 'updatedAt']) &&
+        request.resource.data.entityId == entityId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com' &&
+        request.resource.data.entityId == resource.data.entityId &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+
+      match /members/{memberUid} {
+        allow get: if request.auth != null && request.auth.token.email_verified == true && (request.auth.uid == memberUid || resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+        allow list: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || resource.data.uid == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+        allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com' &&
+          request.resource.data.keys().hasOnly(['uid', 'entityId', 'ownerId', 'department', 'role', 'grantedByCodeId', 'active', 'createdAt', 'updatedAt']) &&
+          request.resource.data.uid == memberUid &&
+          request.resource.data.entityId == entityId &&
+          request.resource.data.ownerId == request.auth.uid &&
+          request.resource.data.role in ['viewer', 'operator', 'approver', 'tenant_admin'] &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.entityId == resource.data.entityId &&
+          request.resource.data.role in ['viewer', 'operator', 'approver', 'tenant_admin'] &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.updatedAt == request.time &&
+          (request.auth.token.email == 'rec.global2@gmail.com' || (resource.data.ownerId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'department', 'active', 'updatedAt'])));
+        allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+      }
+    }
+
+    match /accessCodes/{codeId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['id', 'ownerId', 'label', 'partnerOrHolder', 'department', 'roleTemplate', 'type', 'maskedCode', 'codeHash', 'entityScopes', 'allowAllEntities', 'linkedAppIds', 'modulePermissions', 'endpointBindings', 'allowedMethods', 'status', 'createdBy', 'expiresAt', 'rotationIntervalDays', 'maxUses', 'useCount', 'lastUsedAt', 'ipAllowlist', 'notes', 'createdAt', 'updatedAt']) &&
+        request.resource.data.id == codeId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.codeHash is string && request.resource.data.codeHash.size() == 64 &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true &&
+        resource.data.ownerId == request.auth.uid &&
+        resource.data.status != 'revoked' &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['useCount', 'lastUsedAt', 'codeHash', 'maskedCode', 'status', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+    }
+
+    match /registeredApps/{appId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['id', 'ownerId', 'name', 'source', 'entityId', 'status', 'endpointUrl', 'webhookUrl', 'linkedModules', 'authMethod', 'lastSyncAt', 'recordsExchanged24h', 'autoDetected', 'descriptionEn', 'descriptionPl', 'previewPath', 'createdAt', 'updatedAt']) &&
+        request.resource.data.id == appId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true &&
+        resource.data.ownerId == request.auth.uid &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'lastSyncAt', 'recordsExchanged24h', 'endpointUrl', 'webhookUrl', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+    }
+
+    match /products/{productId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['id', 'ownerId', 'sku', 'ean', 'entityId', 'title', 'categoryKey', 'baseCostNetPln', 'totalPhysicalStock', 'safetyStockBuffer', 'reservedStock', 'stockStrategy', 'stockVersion', 'isRegulatedMedical', 'isOversizedPallet', 'hasCeEn71', 'channelStates', 'pricingOverrides', 'createdAt', 'updatedAt']) &&
+        request.resource.data.id == productId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.totalPhysicalStock is int && request.resource.data.totalPhysicalStock >= 0 &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true &&
+        resource.data.ownerId == request.auth.uid &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.entityId == resource.data.entityId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalPhysicalStock', 'reservedStock', 'stockVersion', 'safetyStockBuffer', 'stockStrategy', 'channelStates', 'pricingOverrides', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+    }
+
+    match /stockSyncEvents/{eventId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['id', 'ownerId', 'productId', 'sku', 'entityId', 'trigger', 'sourceChannel', 'delta', 'versionBefore', 'versionAfter', 'idempotencyKey', 'dispatchedChannels', 'status', 'note', 'createdAt']) &&
+        request.resource.data.id == eventId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/products/$(request.resource.data.productId));
+      allow update, delete: if false;
+    }
+
+    match /auditLogs/{eventId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['id', 'ownerId', 'actorType', 'actorLabel', 'codeId', 'entityId', 'moduleId', 'endpoint', 'method', 'action', 'permissionChecked', 'outcome', 'reason', 'sessionFingerprint', 'prevHash', 'eventHash', 'createdAt']) &&
+        request.resource.data.id == eventId &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /meta/{docId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true && (resource.data.ownerId == request.auth.uid || request.auth.token.email == 'rec.global2@gmail.com');
+      allow create: if request.auth != null && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['ownerId', 'seeded', 'seededCount', 'createdAt']) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rec.global2@gmail.com';
+    }
+  }
+}

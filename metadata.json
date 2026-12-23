@@ -1,0 +1,6 @@
+{
+  "name": "MTC Control — MTC OS",
+  "description": "Centralized multi-entity ecosystem OS for MicroTechCorpo (MTC Grupa) featuring isolated entity workspaces, My Apps registry, RBAC administrative access codes with audit logging, and an automated Marketplace product syndication engine for OLX, Allegro, Temu, eBay, and Amazon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

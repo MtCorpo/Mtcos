@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted root administrator entry granting elevated RBAC control across MTC OS.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII operational profile for authenticated MTC OS users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["member", "operator", "manager", "auditor"] },
+        "department": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "entityScopes": { "type": "array", "description": "Bounded up to 5 entity IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "department", "entityScopes", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing email address strictly restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "EntityTenant": {
+      "title": "EntityTenant",
+      "description": "Isolated legal/operational tenant root for one of the 5 MTC Grupa entities.",
+      "type": "object",
+      "properties": {
+        "entityId": { "type": "string", "enum": ["dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shortCode": { "type": "string", "minLength": 2, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "taxId": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "warehouseCode": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "regulated": { "type": "boolean" },
+        "apiNamespace": { "type": "string", "minLength": 8, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entityId", "ownerId", "name", "shortCode", "taxId", "warehouseCode", "regulated", "apiNamespace", "createdAt", "updatedAt"]
+    },
+    "TenantMember": {
+      "title": "TenantMember",
+      "description": "Master-Gate membership binding an authenticated user to a specific MTC entity tenant.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "enum": ["dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "department": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "role": { "type": "string", "enum": ["viewer", "operator", "approver", "tenant_admin"] },
+        "grantedByCodeId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "entityId", "ownerId", "department", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AccessCode": {
+      "title": "AccessCode",
+      "description": "Hashed temporary or permanent administrative RBAC access code mapped to entity endpoints. Never stores raw secret code.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "partnerOrHolder": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "roleTemplate": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "type": { "type": "string", "enum": ["temporary", "permanent"] },
+        "maskedCode": { "type": "string", "minLength": 8, "maxLength": 48, "pattern": "^MTC-[A-Z]+-(TMP|PRM)-[A-Z0-9]{4}-\\*{4}$" },
+        "codeHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "entityScopes": { "type": "array", "description": "Up to 5 MTC entity IDs" },
+        "allowAllEntities": { "type": "boolean" },
+        "linkedAppIds": { "type": "array", "description": "Up to 20 registered app IDs" },
+        "modulePermissions": { "type": "object" },
+        "endpointBindings": { "type": "array", "description": "Up to 32 REST endpoint pattern strings" },
+        "allowedMethods": { "type": "array", "description": "Up to 5 HTTP methods" },
+        "status": { "type": "string", "enum": ["active", "expired", "revoked", "exhausted"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "rotationIntervalDays": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "useCount": { "type": "integer" },
+        "lastUsedAt": { "type": "string", "maxLength": 40 },
+        "ipAllowlist": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "label", "partnerOrHolder", "department", "roleTemplate", "type", "maskedCode", "codeHash", "entityScopes", "allowAllEntities", "linkedAppIds", "modulePermissions", "endpointBindings", "allowedMethods", "status", "createdBy", "useCount", "ipAllowlist", "notes", "createdAt", "updatedAt"]
+    },
+    "RegisteredApp": {
+      "title": "RegisteredApp",
+      "description": "Application linked in the central My Apps (Moje aplikacje) ecosystem hub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "source": { "type": "string", "enum": ["ai-studio", "webnode", "entity-native", "partner-api"] },
+        "entityId": { "type": "string", "enum": ["all", "dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "status": { "type": "string", "enum": ["connected", "degraded", "pending", "paused"] },
+        "endpointUrl": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "webhookUrl": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "linkedModules": { "type": "array", "description": "Up to 10 module IDs" },
+        "authMethod": { "type": "string", "enum": ["mtc_access_code", "hmac_sha256", "oauth_bearer"] },
+        "lastSyncAt": { "type": "string", "maxLength": 40 },
+        "recordsExchanged24h": { "type": "integer" },
+        "autoDetected": { "type": "boolean" },
+        "descriptionEn": { "type": "string", "maxLength": 400 },
+        "descriptionPl": { "type": "string", "maxLength": 400 },
+        "previewPath": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "source", "entityId", "status", "endpointUrl", "webhookUrl", "linkedModules", "authMethod", "lastSyncAt", "recordsExchanged24h", "autoDetected", "descriptionEn", "descriptionPl", "previewPath", "createdAt", "updatedAt"]
+    },
+    "CanonicalProduct": {
+      "title": "CanonicalProduct",
+      "description": "Entity-isolated canonical Marketplace product for syndication to OLX, Allegro, Temu, eBay, and Amazon.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "ean": { "type": "string", "minLength": 8, "maxLength": 18, "pattern": "^[0-9]+$" },
+        "entityId": { "type": "string", "enum": ["dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "categoryKey": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "baseCostNetPln": { "type": "number" },
+        "totalPhysicalStock": { "type": "integer" },
+        "safetyStockBuffer": { "type": "integer" },
+        "reservedStock": { "type": "integer" },
+        "stockStrategy": { "type": "string", "enum": ["shared_pool", "proportional", "priority_waterfall"] },
+        "stockVersion": { "type": "integer" },
+        "isRegulatedMedical": { "type": "boolean" },
+        "isOversizedPallet": { "type": "boolean" },
+        "hasCeEn71": { "type": "boolean" },
+        "channelStates": { "type": "object" },
+        "pricingOverrides": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "sku", "ean", "entityId", "title", "categoryKey", "baseCostNetPln", "totalPhysicalStock", "safetyStockBuffer", "reservedStock", "stockStrategy", "stockVersion", "isRegulatedMedical", "isOversizedPallet", "hasCeEn71", "channelStates", "pricingOverrides", "createdAt", "updatedAt"]
+    },
+    "StockSyncEvent": {
+      "title": "StockSyncEvent",
+      "description": "Append-only optimistic-locked inventory delta dispatch record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "entityId": { "type": "string", "enum": ["dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "trigger": { "type": "string", "enum": ["channel_sale", "warehouse_restock", "buffer_change", "conflict_retry"] },
+        "sourceChannel": { "type": "string", "enum": ["olx", "allegro", "temu", "ebay", "amazon", "wms_core"] },
+        "delta": { "type": "integer" },
+        "versionBefore": { "type": "integer" },
+        "versionAfter": { "type": "integer" },
+        "idempotencyKey": { "type": "string", "minLength": 6, "maxLength": 100 },
+        "dispatchedChannels": { "type": "array", "description": "Up to 5 channels" },
+        "status": { "type": "string", "enum": ["synced", "conflict_resolved", "retrying"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "productId", "sku", "entityId", "trigger", "sourceChannel", "delta", "versionBefore", "versionAfter", "idempotencyKey", "dispatchedChannels", "status", "note", "createdAt"]
+    },
+    "AuditLogEvent": {
+      "title": "AuditLogEvent",
+      "description": "Immutable append-only SHA-256 hash-chained RBAC and syndication audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorType": { "type": "string", "enum": ["master_admin", "access_code", "system_sync"] },
+        "actorLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "codeId": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "enum": ["all", "dillocrocodillo", "rec-global-eco", "mikro-kropelka", "micro-med", "ghost-drive"] },
+        "moduleId": { "type": "string", "enum": ["overview", "apps", "rbac", "syndication", "catalog", "orders", "finance", "social", "fleet", "patterns", "mtc-work"] },
+        "endpoint": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "method": { "type": "string", "enum": ["GET", "POST", "PATCH", "PUT", "DELETE", "SYNC"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "permissionChecked": { "type": "string", "enum": ["none", "read", "write", "approve", "admin"] },
+        "outcome": { "type": "string", "enum": ["ALLOW", "DENY"] },
+        "reason": { "type": "string", "maxLength": 320 },
+        "sessionFingerprint": { "type": "string", "maxLength": 80 },
+        "prevHash": { "type": "string", "minLength": 16, "maxLength": 64 },
+        "eventHash": { "type": "string", "minLength": 16, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "actorType", "actorLabel", "entityId", "moduleId", "endpoint", "method", "action", "permissionChecked", "outcome", "reason", "sessionFingerprint", "prevHash", "eventHash", "createdAt"]
+    },
+    "SeedSentinel": {
+      "title": "SeedSentinel",
+      "description": "Idempotency marker ensuring one-time explicit cloud seeding per workspace owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seeded": { "type": "boolean" },
+        "seededCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "seeded", "seededCount", "createdAt"]
+    },
+    "MtcWorkAccountDoc": {
+      "title": "MtcWorkAccountDoc",
+      "description": "mtcwork.ai.studio user balance ledger account (employer, worker, creator).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["employer", "worker", "creator"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "availablePln": { "type": "number" },
+        "pendingPln": { "type": "number" },
+        "donatedPln": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "userName", "role", "city", "availablePln", "pendingPln", "donatedPln", "createdAt", "updatedAt"]
+    },
+    "MtcWorkDonationDoc": {
+      "title": "MtcWorkDonationDoc",
+      "description": "Append-only creator donation record (BLIK active; SMS Premium paused).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "method": { "type": "string", "enum": ["blik", "sms_premium"] },
+        "tierPln": { "type": "integer" },
+        "grossPaidPln": { "type": "number" },
+        "operatorFeePln": { "type": "number" },
+        "creatorNetPln": { "type": "number" },
+        "donorLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "referenceCode": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "smsCommand": { "type": "string", "maxLength": 32 },
+        "mode": { "type": "string", "enum": ["recorded_demo", "live_psp"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "method", "tierPln", "grossPaidPln", "operatorFeePln", "creatorNetPln", "donorLabel", "referenceCode", "mode", "createdAt"]
+    },
+    "MtcWorkJobPostingDoc": {
+      "title": "MtcWorkJobPostingDoc",
+      "description": "Persisted mtcwork.ai.studio job postings from users, foreign markets, PUP/CBOP, and Facebook group imports.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceChannel": { "type": "string", "enum": ["user_posting", "foreign_agency_live", "pup_cbop_live", "fb_group_import"] },
+        "category": { "type": "string", "enum": ["dam_prace", "szukam_pracy", "zlecenie_pracy", "konserwacja_naprawa", "foreign_market", "pup_office"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "trade": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "country": { "type": "string", "enum": ["PL", "NL", "DE", "BE", "NO", "AT", "EU"] },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "rateLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["PLN", "EUR", "NOK"] },
+        "sourceUrl": { "type": "string", "maxLength": 400 },
+        "contentHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "status": { "type": "string", "enum": ["ACTIVE", "UPDATED", "EXPIRED"] },
+        "autoPublishFb": { "type": "boolean" },
+        "isDemoSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "sourceChannel", "category", "title", "trade", "description", "city", "country", "lat", "lon", "rateLabel", "currency", "sourceUrl", "contentHash", "status", "autoPublishFb", "isDemoSample", "createdAt", "updatedAt"]
+    },
+    "MtcWorkSocialChannelDoc": {
+      "title": "MtcWorkSocialChannelDoc",
+      "description": "Configured Facebook Profile, Master Hub Group, Foreign/PUP/User Facebook Groups, and Instagram account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["facebook_profile", "facebook_master_group", "facebook_group", "instagram"] },
+        "origin": { "type": "string", "enum": ["system_hub", "foreign_agencies_tab", "pup_office_tab", "user_submitted"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "handleOrSlug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "maxLength": 400 },
+        "countryScope": { "type": "string", "enum": ["PL", "NL", "DE", "BE", "NO", "EU", "GLOBAL"] },
+        "targetAppTab": { "type": "string", "enum": ["foreign_agencies", "pup_offices", "user_postings", "all"] },
+        "bidirectionalSync": { "type": "boolean" },
+        "autoPublishDaily": { "type": "boolean" },
+        "dailyTimeSlot": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "dailyQuota": { "type": "integer" },
+        "status": { "type": "string", "enum": ["awaiting_link", "linked_ready", "auto_active", "paused"] },
+        "lastPublishedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "platform", "origin", "name", "handleOrSlug", "url", "countryScope", "targetAppTab", "bidirectionalSync", "autoPublishDaily", "dailyTimeSlot", "dailyQuota", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "MtcWorkSocialQueueDoc": {
+      "title": "MtcWorkSocialQueueDoc",
+      "description": "Daily automated Facebook and Instagram dispatch queue and bidirectional group import log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "direction": { "type": "string", "enum": ["outbound_publish", "inbound_import"] },
+        "sourcePostingId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "targetChannelId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "targetPlatform": { "type": "string", "enum": ["facebook_profile", "facebook_master_group", "facebook_group", "instagram"] },
+        "targetTab": { "type": "string", "enum": ["foreign_agencies", "pup_offices", "user_postings", "all"] },
+        "headline": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "captionText": { "type": "string", "minLength": 1, "maxLength": 2400 },
+        "targetUrl": { "type": "string", "maxLength": 400 },
+        "scheduledDateKey": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "scheduledTime": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "status": { "type": "string", "enum": ["queued", "dispatched_webhook", "ready_manual_copy", "published", "skipped"] },
+        "deliveryNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "direction", "sourcePostingId", "targetChannelId", "targetPlatform", "targetTab", "headline", "captionText", "targetUrl", "scheduledDateKey", "scheduledTime", "status", "deliveryNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted root administrators collection."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII documents (email) accessible only to owner or admin."
+    },
+    "/tenants/{entityId}": {
+      "schema": { "$ref": "#/entities/EntityTenant" },
+      "description": "The 5 isolated MTC Grupa entity tenant roots."
+    },
+    "/tenants/{entityId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/TenantMember" },
+      "description": "Master-Gate subcollection binding authenticated partner/department users to entity tenants."
+    },
+    "/accessCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/AccessCode" },
+      "description": "Hashed temporary and permanent scoped administrative RBAC access codes."
+    },
+    "/registeredApps/{appId}": {
+      "schema": { "$ref": "#/entities/RegisteredApp" },
+      "description": "Central My Apps (Moje aplikacje) connector registry."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/CanonicalProduct" },
+      "description": "Entity-isolated canonical Marketplace products with stock lock versions and channel mappings."
+    },
+    "/stockSyncEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/StockSyncEvent" },
+      "description": "Append-only stock delta synchronization event queue."
+    },
+    "/auditLogs/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditLogEvent" },
+      "description": "Immutable append-only SHA-256 hash-chained audit trail."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedSentinel" },
+      "description": "One-time cloud seeding sentinel documents."
+    },
+    "/users/{userId}/mtcWorkAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/MtcWorkAccountDoc" },
+      "description": "mtcwork.ai.studio user balance ledger accounts."
+    },
+    "/users/{userId}/mtcWorkDonations/{donationId}": {
+      "schema": { "$ref": "#/entities/MtcWorkDonationDoc" },
+      "description": "Append-only mtcwork.ai.studio creator donation history."
+    },
+    "/users/{userId}/mtcWorkJobPostings/{postingId}": {
+      "schema": { "$ref": "#/entities/MtcWorkJobPostingDoc" },
+      "description": "Unified job database for foreign markets, PUP/CBOP offers, FB group imports, and user postings."
+    },
+    "/users/{userId}/mtcWorkSocialChannels/{channelId}": {
+      "schema": { "$ref": "#/entities/MtcWorkSocialChannelDoc" },
+      "description": "Facebook Profile, Master Group, Foreign/PUP/User FB Groups, and Instagram distribution registry."
+    },
+    "/users/{userId}/mtcWorkSocialQueue/{queueId}": {
+      "schema": { "$ref": "#/entities/MtcWorkSocialQueueDoc" },
+      "description": "Daily automated social distribution queue and bidirectional FB group intake log."
+    }
+  }
+}
