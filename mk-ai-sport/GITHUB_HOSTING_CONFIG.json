@@ -1,0 +1,21 @@
+{
+  "appSlug": "mk-ai-sport",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/mk-ai-sport",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/mk-ai-sport",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/mk-ai-sport/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/mk-ai-sport/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

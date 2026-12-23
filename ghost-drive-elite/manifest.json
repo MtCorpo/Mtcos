@@ -1,0 +1,30 @@
+{
+  "appId": "app-ghost-drive-elite",
+  "name": "Ghost Drive Elite",
+  "slug": "ghost-drive-elite",
+  "entityId": "ghost-drive",
+  "source": "ai-studio",
+  "appVersion": "2.4.1",
+  "regulaminVersion": "2026.12.3",
+  "endpointUrl": "https://mtc-hub.internal/apps/ghost-drive-elite/api/v3",
+  "webnodeUrl": "https://ghostdrive-elite.webnode.page",
+  "linkedModules": [
+    "entity-hub",
+    "fleet",
+    "ai-brain",
+    "syndication",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "2907adc3ce6e4754797871789242c7e115f7fe6ed47cabd3864cfcc15e8dba0f",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+}

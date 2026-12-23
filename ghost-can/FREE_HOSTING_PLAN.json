@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T16:26:56.318Z",
+  "managedBy": "MTC_HOSTING_AGENT",
+  "slug": "ghost-can",
+  "repoName": "ghost-can",
+  "githubRepoUrl": "https://github.com/mtcJODGN/ghost-can",
+  "freeStack": {
+    "primaryFrontend": "cloudflare-pages",
+    "fallbackFrontend": "github-pages",
+    "firebaseAuthDomain": "ghost-can.pages.dev",
+    "backendApiFree": "render (render.yaml -> plan: free, Docker)"
+  },
+  "generatedProviders": [
+    "github-pages",
+    "cloudflare-pages",
+    "firebase-hosting",
+    "netlify",
+    "vercel",
+    "render"
+  ],
+  "generatedFiles": [
+    "_redirects",
+    "wrangler.toml",
+    "netlify.toml",
+    "vercel.json",
+    "firebase.hosting.json",
+    "render.yaml"
+  ]
+}

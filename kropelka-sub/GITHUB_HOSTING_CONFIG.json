@@ -1,0 +1,21 @@
+{
+  "appSlug": "kropelka-sub",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/kropelka-sub",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/kropelka-sub",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/kropelka-sub/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/kropelka-sub/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

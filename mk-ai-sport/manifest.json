@@ -1,0 +1,33 @@
+{
+  "appId": "app-mk-ai-sport",
+  "name": "MK AI SPORT",
+  "slug": "mk-ai-sport",
+  "entityId": "mikro-kropelka",
+  "source": "ai-studio",
+  "appVersion": "1.4.0",
+  "regulaminVersion": "2026.12.3",
+  "endpointUrl": "https://mtc-hub.internal/apps/mk-ai-sport/api/v1",
+  "webnodeUrl": "https://mk-ai-sport.webnode.page",
+  "linkedModules": [
+    "global-agents",
+    "accounting",
+    "catalog",
+    "syndication",
+    "entity-hub",
+    "social",
+    "ai-brain",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "581533bc8103b19c0e434b10bc7e959a63a39312a46009e9b47f26e7ca0c6f5a",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+}

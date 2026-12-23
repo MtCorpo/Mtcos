@@ -1,0 +1,21 @@
+{
+  "appSlug": "ghost-drive-elite",
+  "githubOwner": "mtcJODGN",
+  "suggestedRepo": "mtcJODGN/ghost-drive-elite",
+  "suggestedRepoUrl": "https://github.com/mtcJODGN/ghost-drive-elite",
+  "expectedPagesUrl": "https://mtcjodgn.github.io/ghost-drive-elite/",
+  "partnerPreviewUrl": "https://mtcjodgn.github.io/ghost-drive-elite/partner-preview/",
+  "firebaseAuthorizedDomain": "mtcjodgn.github.io",
+  "allowedOrigins": [
+    "https://mtcjodgn.github.io",
+    "https://mtcgrupa.github.io"
+  ],
+  "requiredActionsVariable": "VITE_API_BASE_URL",
+  "requiredServerEnv": [
+    "GEMINI_API_KEY",
+    "ALLOWED_ORIGINS",
+    "PORT"
+  ],
+  "managedBy": "MTC_GIT_AGENT",
+  "updatedAt": "2026-12-19T16:14:07.843Z"
+}

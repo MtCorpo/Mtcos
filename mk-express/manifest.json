@@ -1,0 +1,29 @@
+{
+  "appId": "app-mk-express",
+  "name": "MK Express",
+  "slug": "mk-express",
+  "entityId": "mikro-kropelka",
+  "source": "ai-studio",
+  "appVersion": "1.6.2",
+  "regulaminVersion": "2026.12.3",
+  "endpointUrl": "https://mtc-hub.internal/apps/mk-express/api/v1",
+  "webnodeUrl": "https://mk-express.webnode.page",
+  "linkedModules": [
+    "orders",
+    "catalog",
+    "fleet",
+    "studio"
+  ],
+  "complianceScore": 100,
+  "regulaminChecksumSha256": "5606a78a0502ef48f0a6e5dd11ef04fd2c0c77812335967bd96cb8cecb8e7149",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "controlledByAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "lastSyncedAt": "2026-12-18T16:36:40.941Z"
+}

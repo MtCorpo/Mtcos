@@ -1,0 +1,92 @@
+{
+  "appId": "app-kropelka-sport",
+  "appName": "MTC KROPELKA – Global Sport",
+  "auditedAt": "2026-12-18T16:36:40.941Z",
+  "auditorAgent": "MTC_LAW_SUPERVISOR_AGENT",
+  "aiCoCreationBadge": {
+    "enabled": true,
+    "labelPl": "Stworzono we współpracy z AI",
+    "labelEn": "Co-created with AI",
+    "standard": "EU AI Act (UE 2024/1689) Art. 50",
+    "humanOversight": true,
+    "updatedAt": "2026-12-18T16:36:40.941Z"
+  },
+  "complianceScore": 100,
+  "regulaminVersion": "2026.12.3",
+  "regulaminChecksumSha256": "98149579862e881d41ab6e09d427c91009e8e1d80a03317aff0325c1f6a81fdc",
+  "frameworksChecked": [
+    "Konstytucja RP (Art. 20, 22, 31, 47, 51, 54, 74, 76, 77)",
+    "Karta Praw Podstawowych UE & TFUE",
+    "RODO / GDPR (UE 2016/679)",
+    "Digital Services Act (DSA 2022/2065)",
+    "EU AI Act (2024/1689 Art. 50)",
+    "Standardy praw człowieka państw członkowskich ONZ (192 państwa)",
+    "Kodeks Cywilny, UŚUDE, Ustawa o prawach konsumenta, Prawo Przedsiębiorców (NDG)"
+  ],
+  "checks": [
+    {
+      "id": "chk-konst-pl",
+      "framework": "konstytucja_rp",
+      "articleRef": "Konstytucja RP Art. 20, 22, 31, 47, 51, 76",
+      "labelPl": "Zgodność z Konstytucją RP (prywatność, swoboda gosp., ochrona konsumenta)",
+      "passed": true,
+      "notePl": "Weryfikuje poszanowanie wolności działalności, zasady proporcjonalności oraz ochrony prywatności i praw konsumenta."
+    },
+    {
+      "id": "chk-ue-karta",
+      "framework": "karta_ue_traktaty",
+      "articleRef": "Karta Praw Podstawowych UE Art. 8 & 38 · TFUE",
+      "labelPl": "Zgodność z Kartą Praw Podstawowych UE i Traktatami UE",
+      "passed": true,
+      "notePl": "Zapewnia brak klauzul abuzywnych i pełną spójność z rynkiem wewnętrznym UE."
+    },
+    {
+      "id": "chk-rodo",
+      "framework": "kodeksy_globalne",
+      "articleRef": "RODO / GDPR (UE 2016/679 Art. 13–22)",
+      "labelPl": "Klauzula RODO / GDPR i prawa podmiotu danych",
+      "passed": true,
+      "notePl": "Wymaga jawnego wskazania Administratora, podstaw prawnych oraz praw dostępu, sprostowania i usunięcia danych."
+    },
+    {
+      "id": "chk-dsa",
+      "framework": "kodeksy_globalne",
+      "articleRef": "Digital Services Act (UE 2022/2065 Art. 16 & 25)",
+      "labelPl": "DSA — zakaz dark patterns i procedura zgłaszania treści",
+      "passed": true,
+      "notePl": "Obowiązkowa procedura zgłaszania nielegalnych treści oraz przejrzystość interfejsu."
+    },
+    {
+      "id": "chk-ai-act",
+      "framework": "kodeksy_globalne",
+      "articleRef": "EU AI Act (UE 2024/1689 Art. 50)",
+      "labelPl": "EU AI Act — oznaczanie treści AI i nadzór człowieka",
+      "passed": true,
+      "notePl": "Transparentność systemów AI i obowiązek nadzoru człowieka (human-in-the-loop)."
+    },
+    {
+      "id": "chk-consumer",
+      "framework": "ustawy_szczegolowe",
+      "articleRef": "Ustawa o prawach konsumenta + Omnibus + UŚUDE",
+      "labelPl": "14-dniowe odstąpienie od umowy, reklamacje i ceny 30-dniowe",
+      "passed": true,
+      "notePl": "Zgodność z polską ustawą konsumencką, UŚUDE i Kodeksem Cywilnym."
+    },
+    {
+      "id": "chk-entity-demo",
+      "framework": "ustawy_szczegolowe",
+      "articleRef": "Prawo Przedsiębiorców Art. 5 (NDG) & Separacja Spółek",
+      "labelPl": "Izolacja prawna podmiotu i oznaczenie Demo vs Live / NDG",
+      "passed": true,
+      "notePl": "Chroni przed mieszaniem bilansów spółek i naruszeniem progów NDG przed rejestracją."
+    },
+    {
+      "id": "chk-sector",
+      "framework": "ustawy_szczegolowe",
+      "articleRef": "Prawo Żywnościowe EFSA/GIS & Odrębność MKS/KGS",
+      "labelPl": "Klauzula sektorowa właściwa dla profilu aplikacji",
+      "passed": true,
+      "notePl": "Sprawdza obecność obowiązkowych wyłączeń i norm branżowych przypisanych do aplikacji."
+    }
+  ]
+}
