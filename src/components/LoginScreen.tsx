@@ -23,7 +23,7 @@ interface LoginScreenProps {
   onRedeemCode: (raw: string) => Promise<{ ok: boolean; message: string }> | { ok: boolean; message: string };
 }
 
-const LOGIN_GRAPHIC_SRC = '/assets/aistudio/1797870491777_ca62ae5d.jpg';
+const LOGIN_GRAPHIC_SRC = './assets/aistudio/1797870491777_ca62ae5d.jpg';
 
 function mapAuthError(err: unknown, locale: Locale): string {
   const code = (err as { code?: string })?.code ?? '';
