@@ -89,10 +89,20 @@ app.post('/api/chat', async (req, res) => {
     return;
   }
 
+  const countryCode = typeof req.body?.countryCode === 'string' && /^[A-Z]{2,3}$/.test(req.body.countryCode)
+    ? req.body.countryCode
+    : '';
+  const countryName = typeof req.body?.countryName === 'string'
+    ? req.body.countryName.slice(0, 80)
+    : '';
+  const countryContext = countryCode
+    ? `Kontekst aplikacji MMT: aktywny kraj ${countryName || countryCode} (${countryCode}); baza regulacyjna obejmuje 192 kraje.`
+    : '';
+
   try {
     const response = await ai.models.generateContent({
       model,
-      contents: message,
+      contents: [countryContext, `Wiadomość klienta: ${message}`].filter(Boolean).join('\\n\\n'),
       config: { systemInstruction: salesSystemInstruction },
     });
     const reply = (response.text ?? '').trim();
