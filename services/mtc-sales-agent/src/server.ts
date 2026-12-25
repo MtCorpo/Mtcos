@@ -102,7 +102,7 @@ app.post('/api/chat', async (req, res) => {
   try {
     const response = await ai.models.generateContent({
       model,
-      contents: [countryContext, `Wiadomość klienta: ${message}`].filter(Boolean).join('\\n\\n'),
+      contents: [countryContext, `Wiadomość klienta: ${message}`].filter(Boolean).join('\n\n'),
       config: { systemInstruction: salesSystemInstruction },
     });
     const reply = (response.text ?? '').trim();
