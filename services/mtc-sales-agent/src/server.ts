@@ -112,7 +112,7 @@ app.post('/api/chat', async (req, res) => {
 
 app.post('/api/dispatch', async (req, res) => {
   const expectedToken = process.env.MTC_SALES_AGENT_API_TOKEN ?? '';
-  const suppliedToken = (req.header('authorization') ?? '').replace(/^Bearer\\s+/i, '');
+  const suppliedToken = (req.header('authorization') ?? '').replace(/^Bearer\s+/i, '');
   const expectedBytes = Buffer.from(expectedToken);
   const suppliedBytes = Buffer.from(suppliedToken);
   const authorized = expectedBytes.length > 0
