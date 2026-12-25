@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { timingSafeEqual } from 'node:crypto';
 import { GoogleGenAI } from '@google/genai';
 import cors from 'cors';
 import express, { type Request, type Response, type NextFunction } from 'express';
@@ -25,7 +26,7 @@ const allowedTargets = new Set([
 app.disable('x-powered-by');
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
       return;
     }
@@ -110,6 +111,17 @@ app.post('/api/chat', async (req, res) => {
 });
 
 app.post('/api/dispatch', async (req, res) => {
+  const expectedToken = process.env.MTC_SALES_AGENT_API_TOKEN ?? '';
+  const suppliedToken = (req.header('authorization') ?? '').replace(/^Bearer\\s+/i, '');
+  const expectedBytes = Buffer.from(expectedToken);
+  const suppliedBytes = Buffer.from(suppliedToken);
+  const authorized = expectedBytes.length > 0
+    && expectedBytes.length === suppliedBytes.length
+    && timingSafeEqual(expectedBytes, suppliedBytes);
+  if (!authorized) {
+    res.status(401).json({ error: 'Wymagane uwierzytelnienie usługi.' });
+    return;
+  }
   const target = typeof req.body?.target === 'string' ? req.body.target : '';
   const task = typeof req.body?.task === 'string' ? req.body.task.trim() : '';
   const gatewayUrl = process.env.MTC_OS_AGENT_GATEWAY_URL;
